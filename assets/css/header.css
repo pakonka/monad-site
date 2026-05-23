@@ -1,0 +1,136 @@
+.site-header {
+  position: relative;
+  z-index: 1000;
+  height: 120px;
+  padding: 40px 0;
+}
+.site-header.is-sticky {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  backdrop-filter: blur(8px);
+  animation: slideDown 0.35s ease;
+  margin-top: 0;
+  animation: slideDown 0.35s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.main-nav ul {
+  display: flex;
+  gap: 20px 50px;
+  list-style: none;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-item > a {
+  display: flex;
+  /* height: 100px; */
+  text-decoration: none;
+  font-size: 15px;
+  color: black;
+  transition: 0.2s;
+}
+.nav-item > a:hover {
+  color: #1399a9;
+}
+.sub-menu {
+  position: absolute;
+  border-radius: 8px;
+  left: -50px;
+  width: 350px;
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;
+  background: #1399a9;
+  list-style: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-50%);
+  transition: all 0.35s ease;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  writing-mode: horizontal-tb !important;
+  z-index: 100;
+}
+
+.sub-menu.show-top {
+  bottom: calc(100% + 20px);
+}
+
+.sub-menu.show-bottom {
+  top: calc(100% + 20px);
+}
+
+.sub-menu li {
+  margin: 0;
+  padding: 0;
+}
+.sub-menu .header-menu {
+  grid-column: 1 / -1;
+  padding: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  pointer-events: none;
+}
+.sub-menu .header-menu a {
+  font-size: 16px;
+  letter-spacing: 1px;
+  color: white;
+  pointer-events: none;
+}
+.sub-menu li,
+.sub-menu a * {
+  writing-mode: horizontal-tb !important;
+}
+.has-dropdown {
+  position: relative;
+}
+.has-dropdown:hover .sub-menu {
+  opacity: 1;
+  visibility: visible;
+}
+
+.sub-menu li a {
+  position: relative;
+  display: block;
+  padding: 10px 20px;
+  color: white;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+.sub-menu li a::after {
+  content: "\f054";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 600;
+  position: absolute;
+  right: 20px;
+  opacity: 0;
+  transform: translateX(-5px);
+  transition: all 0.3s ease;
+}
+
+.sub-menu .header-menu a:hover {
+  background-color: transparent;
+}
+
+.sub-menu li a:hover::after {
+  opacity: 1;
+  transform: translateX(0);
+}

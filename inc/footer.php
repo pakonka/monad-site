@@ -191,6 +191,9 @@ $snsList = [
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/slider.js"></script>
+<script src="assets/js/dropdown.js"></script>
 <script src="assets/js/main.js"></script>
 <script src="assets/js/swiper-config.js"></script>
 </body>
